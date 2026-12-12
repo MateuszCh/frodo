@@ -898,6 +898,53 @@ app-visits-donut {
     width: 7.5rem;
 }
 
+// on a phone the name and its bar take a row of their own, the numbers go below
+@media (max-width: 599px) {
+    .stats-table--pages {
+        display: block;
+
+        thead,
+        tbody {
+            display: block;
+        }
+
+        tr {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        tr:has(> :nth-child(4)) {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        th,
+        td {
+            padding-inline: var(--space-2);
+        }
+
+        tr > :last-child {
+            padding-right: 0;
+        }
+
+        // the "Page" head says nothing above names that stand alone: kept for screen readers
+        thead th:first-child {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+
+        tbody th:first-child {
+            grid-column: 1 / -1;
+            padding: var(--space-3) 0 var(--space-1);
+            border-bottom: 0;
+        }
+    }
+}
+
 // a move between pages: "from > to"
 .stats-table__move {
     align-items: center;
